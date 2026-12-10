@@ -51,10 +51,10 @@ show_dots = false
 
 launcher_position = "start"
 launcher_icon = "grid-dots"
-#launcher_custom_image = "/usr/share/icons/brand/icon.png"
 launcher_custom_image_colorize = false
 
 pinned = [
   "firefox",
-  "kitty"
+  "dev.noctalia.luciole",
+  "com.shellyorg.shelly"
 ]
