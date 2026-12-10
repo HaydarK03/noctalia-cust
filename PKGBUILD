@@ -62,23 +62,37 @@ optdepends=(
 )
 provides=("${_upstream}=${pkgver}")
 conflicts=("${_upstream}")
+
+_configs=(settings.toml dock.toml bar.toml shell.toml)
+
 source=("git+${url}.git#tag=v${pkgver}?signed"
         "apply-customization.sh"
         "setup_wizard_panel.cpp"
         "setup_wizard_panel.h"
         "noctalia.svg"
-        "noctalia-wallpaper.png")
+        "noctalia-wallpaper.png"
+        "${_configs[@]}")
 sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP')
+            'SKIP'   # apply-customization.sh
+            'SKIP'   # setup_wizard.cpp
+            'SKIP'   # setup_wizard.h
+            'SKIP'   # noctalia.svg
+            'SKIP'   # noctalia-wallpaper.png
+            'SKIP'   # settings.toml
+            'SKIP'   # dock.toml
+            'SKIP'   # bar.toml
+            'SKIP')  # shell.toml
 validpgpkeys=(5ED4FA03AA76CA17D2D50CEC19AE90196D0BA986  # Ly-sec (gh) <itslysec@gmail.com>, retrieved from https://github.com/ly-sec.gpg
               4F5283A4B2B96ED8FE4E3E38C07C158BA51C22AA) # Lemmy <lemmy@noctalia.dev>, retrieved from https://github.com/ItsLemmy.gpg
+backup=(
+	'etc/xdg/noctalia/settings.toml'
+	'etc/xdg/noctalia/dock.toml'
+	'etc/xdg/noctalia/bar.toml'
+	'etc/xdg/noctalia/shell.toml'
+)
 
 prepare() {
-	# Terapkan kustomisasi ke source hasil clone (file lokal ada di $srcdir)
+	# Terapkan kustomisasi source (wizard, aset, terjemahan) ke hasil clone
 	bash "${srcdir}/apply-customization.sh" "${srcdir}/${_upstream}" "${srcdir}"
 }
 
@@ -106,4 +120,10 @@ package() {
 
 	install -Dm 644 "${_upstream}/LICENSE"   "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm 644 "${_upstream}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+
+	# Config default sistem (bisa ditimpa pengguna lewat ~/.config/noctalia)
+	local cfg
+	for cfg in "${_configs[@]}"; do
+		install -Dm 644 "${srcdir}/${cfg}" "${pkgdir}/etc/xdg/noctalia/${cfg}"
+	done
 }
