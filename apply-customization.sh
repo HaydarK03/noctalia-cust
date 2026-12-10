@@ -20,8 +20,7 @@ echo "==> Mengganti Noctalia -> Lumora di assets/translation"
 TRANS="$SRC/assets/translation"
 if [[ -d "$TRANS" ]]; then
     find "$TRANS" -type f -print0 | xargs -0 sed -i \
-        -e 's/Noctalia/Lumora/g' \
-        -e 's/NOCTALIA/LUMORA/g'
+        -e 's/Noctalia/Lumora/g'
 else
     echo "Peringatan: $TRANS tidak ada" >&2
     exit 1
