@@ -2,6 +2,7 @@
 font_family = "Inter"
 corner_radius_scale = 1.15
 polkit_agent = true
+setup_wizard_enabled = true
 
 button_borders = true
 input_borders = true
