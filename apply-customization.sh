@@ -9,8 +9,8 @@ CUSTOM="${2:?Path file kustomisasi belum diisi}"
 [[ -d "$CUSTOM" ]] || { echo "Folder kustomisasi tidak ditemukan: $CUSTOM" >&2; exit 1; }
 
 echo "==> Menimpa setup wizard"
-install -Dm644 "$CUSTOM/setup_wizard.cpp" "$SRC/src/shell/setup_wizard/setup_wizard.cpp"
-install -Dm644 "$CUSTOM/setup_wizard.h"   "$SRC/src/shell/setup_wizard/setup_wizard.h"
+install -Dm644 "$CUSTOM/setup_wizard_panel.cpp" "$SRC/src/shell/setup_wizard/setup_wizard_panel.cpp"
+install -Dm644 "$CUSTOM/setup_wizard_panel.h"   "$SRC/src/shell/setup_wizard/setup_wizard_panel.h"
 
 echo "==> Menimpa logo dan wallpaper"
 install -Dm644 "$CUSTOM/noctalia.svg"           "$SRC/assets/noctalia.svg"
