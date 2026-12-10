@@ -16,8 +16,8 @@ echo "==> Menimpa logo dan wallpaper"
 install -Dm644 "$CUSTOM/noctalia.svg"           "$SRC/assets/noctalia.svg"
 install -Dm644 "$CUSTOM/noctalia-wallpaper.png" "$SRC/assets/noctalia-wallpaper.png"
 
-echo "==> Mengganti Noctalia -> Lumora di assets/translation"
-TRANS="$SRC/assets/translation"
+echo "==> Mengganti Noctalia -> Lumora di assets/translations"
+TRANS="$SRC/assets/translations"
 if [[ -d "$TRANS" ]]; then
     find "$TRANS" -type f -print0 | xargs -0 sed -i \
         -e 's/Noctalia/Lumora/g'
