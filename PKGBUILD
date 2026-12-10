@@ -113,6 +113,15 @@ check() {
 
 package() {
 	meson install -C build --destdir "${pkgdir}"
+	
+	# Rebrand entri desktop (hanya teks tampilan, bukan Exec/Icon/nama file)
+	local desktop
+	while IFS= read -r -d '' desktop; do
+		sed -i -E \
+			-e '/^(Name|GenericName|Comment)(\[[^]]+\])?=/ s/Noctalia/Lumora/g' \
+			-e '/^(Name|GenericName|Comment)(\[[^]]+\])?=/ s/NOCTALIA/LUMORA/g' \
+			"$desktop"
+	done < <(find "${pkgdir}/usr/share/applications" -name '*.desktop' -print0)
 
 	install -Dm 644 bash-completion "${pkgdir}/usr/share/bash-completion/completions/${_upstream}"
 	install -Dm 644 fish-completion "${pkgdir}/usr/share/fish/vendor_completions.d/${_upstream}.fish"
