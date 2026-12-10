@@ -64,8 +64,8 @@ provides=("${_upstream}=${pkgver}")
 conflicts=("${_upstream}")
 source=("git+${url}.git#tag=v${pkgver}?signed"
         "apply-customization.sh"
-        "setup_wizard.cpp"
-        "setup_wizard.h"
+        "setup_wizard_panel.cpp"
+        "setup_wizard_panel.h"
         "noctalia.svg"
         "noctalia-wallpaper.png")
 sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956'
