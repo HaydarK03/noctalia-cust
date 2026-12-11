@@ -63,7 +63,7 @@ optdepends=(
 provides=("${_upstream}=${pkgver}")
 conflicts=("${_upstream}")
 
-_configs=(settings.toml dock.toml bar.toml shell.toml)
+_configs=(settings.toml dock.toml bar.toml shell.toml lockscreen.toml)
 
 source=("git+${url}.git#tag=v${pkgver}?signed")
 
@@ -76,6 +76,7 @@ backup=(
 	'etc/xdg/noctalia/dock.toml'
 	'etc/xdg/noctalia/bar.toml'
 	'etc/xdg/noctalia/shell.toml'
+	'etc/xdg/noctalia/lockscreen.toml'
 )
 
 prepare() {
