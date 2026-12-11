@@ -9,8 +9,8 @@ CUSTOM="${2:?Path folder customization empty}"
 [[ -d "$CUSTOM" ]] || { echo "custom file not found: $CUSTOM" >&2; exit 1; }
 
 required=(
-    wizard/setup_wizard.cpp
-    wizard/setup_wizard.h
+    wizard/setup_wizard_panel.cpp
+    wizard/setup_wizard_panel.h
     assets/noctalia.svg
     assets/noctalia-wallpaper.png
 )
