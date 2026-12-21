@@ -45,6 +45,7 @@ depends=(
     'sdbus-cpp'
     'tomlplusplus'
     'wayland'
+    'gpu-screen-recorder'
 )
 
 makedepends=(
@@ -72,6 +73,7 @@ _configs=(
     bar.toml
     shell.toml
     lockscreen.toml
+    plugins.toml
 )
 
 source=("git+${url}.git#tag=v${pkgver}?signed")
@@ -90,6 +92,7 @@ backup=(
     'etc/xdg/noctalia/bar.toml'
     'etc/xdg/noctalia/shell.toml'
     'etc/xdg/noctalia/lockscreen.toml'
+    'etc/xdg/noctalia/plugins.toml'
 )
 
 
@@ -167,6 +170,12 @@ package() {
     install -Dm644 "${_upstream}/README.md" \
         "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
+    # Install bundled plugins
+    install -d "${pkgdir}/usr/share/radova/plugins"
+
+    cp -a "${startdir}/customization/plugins/." \
+        "${pkgdir}/usr/share/radova/plugins/"
+        
     # Radova configuration
     local cfg
     for cfg in "${_configs[@]}"; do

@@ -12,6 +12,7 @@ card_borders = true
 show_close_buttons = true
 popup_shadows = true
 
+app_icon_source = "desktop"
 app_icon_color = "primary"
 circular_avatar = false
 
