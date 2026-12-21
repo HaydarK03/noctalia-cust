@@ -56,5 +56,5 @@ launcher_custom_image_colorize = false
 pinned = [
   "firefox",
   "dev.noctalia.luciole",
-  "com.shellyorg.shelly"
+  "com.mitchellh.ghostty"
 ]
