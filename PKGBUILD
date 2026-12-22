@@ -101,22 +101,21 @@ backup=(
 
 prepare() {
     local src="${srcdir}/${_upstream}"
-    local custom="${startdir}/customization"
 
     echo "==> Applying Radova customization"
 
     # Setup wizard
-    install -Dm644 "${custom}/wizard/setup_wizard_panel.cpp" \
+    install -Dm644 "${startdir}/setup_wizard_panel.cpp" \
         "${src}/src/shell/setup_wizard/setup_wizard_panel.cpp"
 
-    install -Dm644 "${custom}/wizard/setup_wizard_panel.h" \
+    install -Dm644 "${startdir}/setup_wizard_panel.h" \
         "${src}/src/shell/setup_wizard/setup_wizard_panel.h"
 
     # Assets
-    install -Dm644 "${custom}/assets/noctalia.svg" \
+    install -Dm644 "${startdir}/noctalia.svg" \
         "${src}/assets/noctalia.svg"
 
-    install -Dm644 "${custom}/assets/noctalia-wallpaper.png" \
+    install -Dm644 "${startdir}/noctalia-wallpaper.png" \
         "${src}/assets/noctalia-wallpaper.png"
 
     # Translation branding
@@ -184,7 +183,7 @@ package() {
     local cfg
     for cfg in "${_configs[@]}"; do
         install -Dm644 \
-            "${startdir}/customization/config/${cfg}" \
+            "${startdir}/${cfg}" \
             "${pkgdir}/etc/xdg/noctalia/${cfg}"
     done
 }
