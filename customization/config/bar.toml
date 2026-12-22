@@ -1,7 +1,7 @@
 [bar]
 order = ["main"]
 
-[bar.default]
+[bar.main]
 position = "top"
 enabled = true
 
