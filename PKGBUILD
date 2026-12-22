@@ -81,11 +81,8 @@ source=(
     "official-plugins::git+https://github.com/noctalia-dev/official-plugins.git${_plugins_ref}"
 )
 
-sha256sums=(
-    'SKIP'
-    'SKIP'
-)
-#sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956')
+sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956'
+            'SKIP')
 
 validpgpkeys=(
     5ED4FA03AA76CA17D2D50CEC19AE90196D0BA986
