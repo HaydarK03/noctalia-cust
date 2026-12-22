@@ -76,9 +76,15 @@ _configs=(
     plugins.toml
 )
 
-source=("git+${url}.git#tag=v${pkgver}?signed")
+source=(
+    "git+${url}.git#tag=v${pkgver}?signed"
+    "official-plugins::git+https://github.com/noctalia-dev/official-plugins.git${_plugins_ref}"
+)
 
-sha256sums=('SKIP')
+sha256sums=(
+    'SKIP'
+    'SKIP'
+)
 #sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956')
 
 validpgpkeys=(
@@ -170,10 +176,11 @@ package() {
     install -Dm644 "${_upstream}/README.md" \
         "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
-    # Install bundled plugins
+    # Install hanya plugin screen_recorder dari repo resmi
     install -d "${pkgdir}/usr/share/radova/plugins"
 
-    cp -a "${startdir}/customization/plugins/." \
+    cp -r --no-preserve=ownership \
+        "${srcdir}/official-plugins/screen_recorder" \
         "${pkgdir}/usr/share/radova/plugins/"
         
     # Radova configuration
