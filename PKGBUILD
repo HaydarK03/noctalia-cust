@@ -76,13 +76,30 @@ _configs=(
     plugins.toml
 )
 
+_plugins_ref="${NOCTALIA_PLUGINS_REF:-}"
+
 source=(
     "git+${url}.git#tag=v${pkgver}?signed"
     "official-plugins::git+https://github.com/noctalia-dev/official-plugins.git${_plugins_ref}"
+    'setup_wizard_panel.cpp'
+    'setup_wizard_panel.h'
+    'noctalia.svg'
+    'noctalia-wallpaper.png'
+    "${_configs[@]}"
 )
 
 sha256sums=('8d637d4e053f56fc20a5373b219bf11006740b6b55fbeb85874fc69a41ede956'
-            'SKIP')
+            'SKIP'
+            '7f4c094b2a59cf32dcf6db369f3c15050778004a209a8b5c44b0c6fdfecd1b49'
+            'a172135698a823f4a7e5a35747dfdc68802946745e7a799c1362f83f6af67f09'
+            'a5165b8caf93c45b1af1a8f3178e43ac1d3f78131e3dc370b1b7f128f33bf93a'
+            'ba02f0f301daa461f6ab8f3a5dd17a16d294717493948f5443a828b1b815b3a8'
+            '7eaee53b99f79fa4908cda560ddf59060ebc294a4e24d904388c8b8e826237b0'
+            '29b98934f4f67253971fa4de4cdf9c49cbebe689af89d279ca9bdfb83fbad183'
+            'b8fd9072a1bfcab7bb7ab2a4845597fb893e21bbb17ccd836cbe2eff5e290bf4'
+            '1313df475a5a2fcc599aece215e555daa4fb037a4f5b84af2f1f995c7f1b24b5'
+            '876ead5691bc9a8d8db77f6fdf90f10d5b1dc42484b4c6a5aac52a509fdb08f1'
+            '650216f85ac6c44d48e843cdaa5d334ec430d813f65d31984f93d80d5b071693')
 
 validpgpkeys=(
     5ED4FA03AA76CA17D2D50CEC19AE90196D0BA986
@@ -98,24 +115,23 @@ backup=(
     'etc/xdg/noctalia/plugins.toml'
 )
 
-
 prepare() {
     local src="${srcdir}/${_upstream}"
 
     echo "==> Applying Radova customization"
 
     # Setup wizard
-    install -Dm644 "${startdir}/setup_wizard_panel.cpp" \
+    install -Dm644 "${srcdir}/setup_wizard_panel.cpp" \
         "${src}/src/shell/setup_wizard/setup_wizard_panel.cpp"
 
-    install -Dm644 "${startdir}/setup_wizard_panel.h" \
+    install -Dm644 "${srcdir}/setup_wizard_panel.h" \
         "${src}/src/shell/setup_wizard/setup_wizard_panel.h"
 
     # Assets
-    install -Dm644 "${startdir}/noctalia.svg" \
+    install -Dm644 "${srcdir}/noctalia.svg" \
         "${src}/assets/noctalia.svg"
 
-    install -Dm644 "${startdir}/noctalia-wallpaper.png" \
+    install -Dm644 "${srcdir}/noctalia-wallpaper.png" \
         "${src}/assets/noctalia-wallpaper.png"
 
     # Translation branding
@@ -173,17 +189,21 @@ package() {
         "${pkgdir}/usr/share/doc/${pkgname}/README.md"
 
     # Install hanya plugin screen_recorder dari repo resmi
-    install -d "${pkgdir}/usr/share/radova/plugins"
+    if [[ -d "${srcdir}/official-plugins/screen_recorder" ]]; then
+        install -d "${pkgdir}/usr/share/radova/plugins"
+        cp -r --no-preserve=ownership \
+            "${srcdir}/official-plugins/screen_recorder" \
+            "${pkgdir}/usr/share/radova/plugins/"
+    else
+        error "plugin not found"
+        return 1
+    fi
 
-    cp -r --no-preserve=ownership \
-        "${srcdir}/official-plugins/screen_recorder" \
-        "${pkgdir}/usr/share/radova/plugins/"
-        
     # Radova configuration
     local cfg
     for cfg in "${_configs[@]}"; do
         install -Dm644 \
-            "${startdir}/${cfg}" \
+            "${srcdir}/${cfg}" \
             "${pkgdir}/etc/xdg/noctalia/${cfg}"
     done
 }
