@@ -142,7 +142,7 @@ check() {
     export NOCTALIA_APP_ASSETS_DIR="${srcdir}/${_upstream}/assets"
     export NOCTALIA_LIBRARY_ASSETS_DIR="${srcdir}/${_upstream}/lib/assets"
 
-    meson test -C build --print-errorlogs
+    XDG_CONFIG_DIRS=/nonexistent XDG_DATA_DIRS=/nonexistent meson test -C build --print-errorlogs
 }
 
 package() {
