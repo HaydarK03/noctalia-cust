@@ -145,6 +145,7 @@ prepare() {
 
 
 build() {
+    echo "building ${_upstream}"
     arch-meson "${_upstream}" build
     meson compile -C build
 
@@ -154,6 +155,7 @@ build() {
 }
 
 check() {
+    echo "running tests"
     export NOCTALIA_APP_ASSETS_DIR="${srcdir}/${_upstream}/assets"
     export NOCTALIA_LIBRARY_ASSETS_DIR="${srcdir}/${_upstream}/lib/assets"
 
@@ -161,6 +163,7 @@ check() {
 }
 
 package() {
+    echo "installing ${_upstream}"
     meson install -C build --destdir "${pkgdir}"
 
     # Rebrand desktop entries
